@@ -27,6 +27,9 @@
     <Compile Update="Controls\BrowserTabStrip\BrowserTabPage.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Update="SelectionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\sharpbrowser.ico" />

@@ -277,3 +277,9 @@ __pycache__/
 # Exclude build but include storage dir
 src/bin/net8.0-windows/runtimes
 src/bin/net8.0-windows/*.*
+
+# Zip
+*.7z
+*.zip
+
+installer/

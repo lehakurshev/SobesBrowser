@@ -1,0 +1,53 @@
+﻿using System;
+using System.Runtime.InteropServices;
+
+namespace SharpBrowser.Utils;
+
+internal static class Win32
+{
+    public const int WM_HOTKEY = 0x0312;
+
+    [DllImport("user32.dll")]
+    public static extern bool RegisterHotKey(
+        IntPtr hWnd,
+        int id,
+        uint fsModifiers,
+        uint vk
+    );
+
+    [DllImport("user32.dll")]
+    public static extern bool UnregisterHotKey(
+        IntPtr hWnd,
+        int id
+    );
+
+    public const uint MOD_CONTROL = 0x0002;
+    public const uint MOD_SHIFT = 0x0004;
+    
+    public enum WindowDisplayAffinity : uint
+    {
+        WDA_NONE = 0x0,
+        WDA_MONITOR = 0x1,
+        WDA_EXCLUDEFROMCAPTURE = 0x11
+    }
+
+    [DllImport("user32.dll")]
+    public static extern bool SetWindowDisplayAffinity(
+        IntPtr hWnd,
+        WindowDisplayAffinity dwAffinity
+    );
+    
+    [DllImport("user32.dll")]
+    public static extern bool SetWindowPos(
+        IntPtr hWnd,
+        IntPtr hWndInsertAfter,
+        int X, int Y, int cx, int cy,
+        uint uFlags
+    );
+
+    public static readonly IntPtr HWND_TOPMOST = new IntPtr(-1);
+
+    public const uint SWP_NOMOVE = 0x0002;
+    public const uint SWP_NOSIZE = 0x0001;
+    public const uint SWP_SHOWWINDOW = 0x0040;
+}

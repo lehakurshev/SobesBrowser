@@ -55,6 +55,71 @@ namespace SharpBrowser {
 			LoadLastTabs();
 
 		}
+		
+		protected override void OnShown(EventArgs e)
+		{
+			base.OnShown(e);
+			
+			this.ShowInTaskbar = false;
+			this.TopMost = true;
+			
+			this.Opacity = 0.8;
+
+			Win32.SetWindowDisplayAffinity(
+				this.Handle,
+				Win32.WindowDisplayAffinity.WDA_EXCLUDEFROMCAPTURE
+			);
+			
+			Win32.SetWindowPos(
+				this.Handle,
+				Win32.HWND_TOPMOST,
+				0, 0, 0, 0,
+				Win32.SWP_NOMOVE | Win32.SWP_NOSIZE | Win32.SWP_SHOWWINDOW
+			);
+		}
+		
+		private const int HOTKEY_SCREEN_SELECT = 1;
+
+		protected override void OnHandleCreated(EventArgs e)
+		{
+			base.OnHandleCreated(e);
+
+			Win32.RegisterHotKey(
+				this.Handle,
+				HOTKEY_SCREEN_SELECT,
+				Win32.MOD_CONTROL | Win32.MOD_SHIFT,
+				(uint)Keys.H
+			);
+		}
+		
+		protected override void WndProc(ref Message m)
+		{
+			if (m.Msg == Win32.WM_HOTKEY &&
+			    m.WParam.ToInt32() == HOTKEY_SCREEN_SELECT)
+			{
+				ShowSelectionOverlay();
+				return;
+			}
+
+			base.WndProc(ref m);
+		}
+
+		private void ShowSelectionOverlay()
+		{
+			using (var selection = new SelectionForm())
+			{
+				this.Hide();
+				selection.ShowDialog();
+				this.Show();
+			}
+		}
+		
+		protected override void OnFormClosed(FormClosedEventArgs e)
+		{
+			Win32.UnregisterHotKey(this.Handle, HOTKEY_SCREEN_SELECT);
+			base.OnFormClosed(e);
+		}
+
 
 
 
