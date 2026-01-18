@@ -23,6 +23,7 @@ internal static class Win32
 
     public const uint MOD_CONTROL = 0x0002;
     public const uint MOD_SHIFT = 0x0004;
+    public const uint MOD_WIN = 0x0008;
     
     public enum WindowDisplayAffinity : uint
     {

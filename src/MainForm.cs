@@ -87,8 +87,8 @@ namespace SharpBrowser {
 			Win32.RegisterHotKey(
 				this.Handle,
 				HOTKEY_SCREEN_SELECT,
-				Win32.MOD_CONTROL | Win32.MOD_SHIFT,
-				(uint)Keys.H
+				Win32.MOD_WIN | Win32.MOD_SHIFT,
+				(uint)Keys.D
 			);
 		}
 		
